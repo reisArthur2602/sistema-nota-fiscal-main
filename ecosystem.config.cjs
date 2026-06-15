@@ -2,7 +2,7 @@ module.exports = {
     apps: [
         {
             name: 'notafacil',
-            script: './build/http/server.js',
+            script: 'node_modules/.bin/next',
 
             // Cluster mode: usa todos os núcleos da CPU
             exec_mode: 'cluster',
