@@ -1,16 +1,16 @@
 import type { MetadataRoute } from 'next';
 
-export default function robots(): MetadataRoute.Robots {
-    const base = process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000';
+import { env } from '@/env';
 
+export default function robots(): MetadataRoute.Robots {
     return {
         rules: [
             {
                 userAgent: '*',
                 allow: '/',
-                disallow: ['/login', '/emissor', '/solicitacao', '/equipe', '/auditoria'],
+                disallow: ['/login', '/emissor', '/solicitacao', '/equipe'],
             },
         ],
-        sitemap: `${base}/sitemap.xml`,
+        sitemap: `${env.NEXT_PUBLIC_URL}/sitemap.xml`,
     };
 }

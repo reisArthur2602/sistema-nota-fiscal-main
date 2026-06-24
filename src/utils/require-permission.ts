@@ -1,14 +1,14 @@
 import { redirect } from 'next/navigation';
 
-import type { Role } from '@/generated/prisma/enums';
+import type { Role } from '@/app/generated/prisma/enums';
 
 import { canPermission } from './can-permission';
 import { requireAuth } from './require-auth';
 import { type SessionPayload } from './session';
 
 const defaultRoute: Record<Role, string> = {
-    RECEPCAO: '/solicitacao',
-    EMISSOR: '/emissor',
+    RECEPTION: '/solicitacao',
+    ISSUER: '/emissor',
     SUPER_ADMIN: '/equipe',
 };
 

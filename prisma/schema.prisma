@@ -1,76 +1,52 @@
 generator client {
     provider = "prisma-client"
-    output   = "../src/generated/prisma"
+    output   = "../src/app/generated/prisma"
 }
 
 datasource db {
-    provider = "mysql"
+    provider = "postgresql"
 }
 
 enum Role {
     SUPER_ADMIN
-    RECEPCAO
-    EMISSOR
+    RECEPTION
+    ISSUER
 }
 
-enum StatusSolicitacao {
-    PENDENTE
-    EMITIDA
-    ENVIADA_AO_PACIENTE
+enum InvoiceStatus {
+    PENDING
+    ISSUED
+    SENT_TO_PATIENT
 }
 
-enum AcaoLog {
-    LOGIN
-    LOGOUT
-    SOLICITACAO_CRIADA
-    SOLICITACAO_EMITIDA
-    NOTA_ENVIADA
-    USUARIO_CRIADO
-    USUARIO_EDITADO
-    USUARIO_DESATIVADO
-}
-
-model Usuario {
-    id           String   @id @default(cuid()) @db.VarChar(36)
-    nome         String   @db.VarChar(255)
-    usuario      String   @unique @db.VarChar(100)
-    senhaHash    String   @db.VarChar(255)
+model User {
+    id           String   @id @default(cuid())
+    name         String
+    username     String   @unique
+    passwordHash String
     role         Role
-    ativo        Boolean  @default(true)
-    criadoEm     DateTime @default(now())
-    atualizadoEm DateTime @updatedAt
+    active       Boolean  @default(true)
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
 
-    solicitacoes Solicitacao[]
-    logs         Log[]
+    invoices Invoice[]
 }
 
-model Solicitacao {
-    id            String            @id @default(cuid()) @db.VarChar(36)
-    idRegistro    String            @db.VarChar(100)
-    nome          String            @db.VarChar(255)
-    cpf           String            @db.VarChar(20)
-    endereco      String            @db.Text
-    especialidade String            @db.VarChar(255)
-    valor         String            @db.VarChar(50)
-    data          DateTime
-    email         String            @default("") @db.VarChar(255)
-    telefone      String            @default("") @db.VarChar(30)
-    status        StatusSolicitacao @default(PENDENTE)
-    criadoEm      DateTime          @default(now())
-    atualizadoEm  DateTime          @updatedAt
+model Invoice {
+    id             String        @id @default(cuid())
+    registrationId String
+    name           String
+    taxId          String
+    address        String
+    specialty      String
+    amount         String
+    date           DateTime
+    email          String        @default("")
+    phone          String        @default("")
+    status         InvoiceStatus @default(PENDING)
+    createdAt      DateTime      @default(now())
+    updatedAt      DateTime      @updatedAt
 
-    criadoPor   Usuario @relation(fields: [criadoPorId], references: [id])
-    criadoPorId String  @db.VarChar(36)
-}
-
-model Log {
-    id           String   @id @default(cuid()) @db.VarChar(36)
-    usuarioNome  String   @db.VarChar(255)
-    usuarioLogin String   @db.VarChar(100)
-    acao         AcaoLog
-    detalhes     String   @db.Text
-    criadoEm     DateTime @default(now())
-
-    usuario   Usuario @relation(fields: [usuarioId], references: [id])
-    usuarioId String  @db.VarChar(36)
+    createdBy   User   @relation(fields: [createdById], references: [id])
+    createdById String
 }

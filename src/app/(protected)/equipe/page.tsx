@@ -3,8 +3,8 @@ import { Suspense } from 'react';
 
 import { requirePermission } from '@/utils/require-permission';
 
-import { EquipeContent } from './equipe-content';
-import { EquipeTableSkeleton } from './equipe-table-skeleton';
+import { TeamContent } from './components/team-content';
+import { TeamTableSkeleton } from './components/team-table-skeleton';
 
 export const metadata: Metadata = {
     title: 'Equipe',
@@ -22,8 +22,8 @@ const EquipePage = async () => {
                 </p>
             </div>
 
-            <Suspense fallback={<EquipeTableSkeleton />}>
-                <EquipeContent />
+            <Suspense fallback={<TeamTableSkeleton />}>
+                <TeamContent />
             </Suspense>
         </div>
     );

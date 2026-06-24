@@ -1,11 +1,10 @@
-
-import { Solicitacao } from '@/generated/prisma/client';
+import { Invoice } from '@/app/generated/prisma/client';
 import { formatDate } from './format-date';
 
-export const buildMensagem = (s: Solicitacao, link: string) =>
-    `Olá, ${s.nome}.
+export const buildMensagem = (invoice: Invoice, link: string) =>
+    `Olá, ${invoice.name}.
 
-Sua nota fiscal referente à especialidade "${s.especialidade}", realizado em ${formatDate(s.data)}, já está disponível para acesso.
+Sua nota fiscal referente à especialidade "${invoice.specialty}", realizado em ${formatDate(invoice.date)}, já está disponível para acesso.
 
 Acesse sua nota pelo link:
 ${link}

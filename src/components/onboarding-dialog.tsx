@@ -15,7 +15,7 @@ import { useEffect, useState } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import type { Role } from '@/generated/prisma/enums';
+import type { Role } from '@/app/generated/prisma/enums';
 import { cn } from '@/lib/utils';
 
 type Step = {
@@ -25,7 +25,7 @@ type Step = {
 };
 
 const stepsByRole: Record<Role, Step[]> = {
-    RECEPCAO: [
+    RECEPTION: [
         {
             icon: Sparkles,
             title: 'Bem-vindo ao NotaFácil',
@@ -51,7 +51,7 @@ const stepsByRole: Record<Role, Step[]> = {
                 'Suas últimas solicitações aparecem na tabela ao lado com o status atualizado: Pendente, Emitida ou Enviada ao paciente.',
         },
     ],
-    EMISSOR: [
+    ISSUER: [
         {
             icon: Sparkles,
             title: 'Bem-vindo ao NotaFácil',
@@ -82,7 +82,7 @@ const stepsByRole: Record<Role, Step[]> = {
             icon: Sparkles,
             title: 'Bem-vindo ao NotaFácil',
             description:
-                'Você tem acesso completo à plataforma. Gerencie a equipe, acompanhe todas as solicitações e monitore o histórico de ações do sistema.',
+                'Você tem acesso completo à plataforma. Gerencie a equipe e acompanhe todas as solicitações de nota fiscal.',
         },
         {
             icon: Users,
@@ -97,10 +97,10 @@ const stepsByRole: Record<Role, Step[]> = {
                 'A Recepção cria solicitações que entram na fila do Emissor. O Emissor processa e envia o link da nota ao paciente por e-mail, atualizando o status automaticamente.',
         },
         {
-            icon: ScrollText,
-            title: 'Auditoria',
+            icon: FileCheck,
+            title: 'Fila de Emissão',
             description:
-                'Todas as ações do sistema são registradas com data, hora e usuário responsável. Acesse a página de Auditoria e filtre por usuário, tipo de ação ou período.',
+                'Acesse a página de Emissão para acompanhar e gerenciar todas as solicitações pendentes, emitidas e enviadas.',
         },
     ],
 };
@@ -108,10 +108,10 @@ const stepsByRole: Record<Role, Step[]> = {
 type Props = {
     userId: string;
     role: Role;
-    nome: string;
+    name: string;
 };
 
-export const OnboardingDialog = ({ userId, role, nome }: Props) => {
+export const OnboardingDialog = ({ userId, role, name }: Props) => {
     const [aberto, setAberto] = useState(false);
     const [step, setStep] = useState(0);
 
@@ -148,7 +148,7 @@ export const OnboardingDialog = ({ userId, role, nome }: Props) => {
                     </div>
 
                     <h2 className="text-lg font-semibold tracking-tight">
-                        {step === 0 ? `Olá, ${nome.split(' ')[0]}!` : title}
+                        {step === 0 ? `Olá, ${name.split(' ')[0]}!` : title}
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {description}

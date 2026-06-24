@@ -6,12 +6,12 @@ export const redirectIfAuthenticated = async () => {
     const session = await getSession();
     if (!session) return;
 
-    const destino =
-        session.role === 'EMISSOR'
+    const destination =
+        session.role === 'ISSUER'
             ? '/emissor'
-            : session.role === 'RECEPCAO'
+            : session.role === 'RECEPTION'
               ? '/solicitacao'
               : '/equipe';
 
-    redirect(destino);
+    redirect(destination);
 };

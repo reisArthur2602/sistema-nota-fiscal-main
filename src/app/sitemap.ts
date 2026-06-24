@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const base = process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000';
+import { env } from '@/env';
 
+export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
-            url: base,
+            url: env.NEXT_PUBLIC_URL,
             lastModified: new Date(),
             changeFrequency: 'monthly',
             priority: 1,

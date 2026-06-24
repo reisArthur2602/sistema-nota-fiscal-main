@@ -3,15 +3,15 @@ import type { Metadata } from 'next';
 
 import { requirePermission } from '@/utils/require-permission';
 
-import { EmissorContent } from './emissor-content';
-import { EmissorTableSkeleton } from './emissor-table-skeleton';
+import { InvoiceQueueContent } from './components/invoice-queue-content';
+import { InvoiceQueueTableSkeleton } from './components/invoice-queue-table-skeleton';
 
 export const metadata: Metadata = {
     title: 'Emissão',
 };
 
 const EmissorPage = async () => {
-    await requirePermission(['EMISSOR', 'SUPER_ADMIN']);
+    await requirePermission(['ISSUER', 'SUPER_ADMIN']);
 
     return (
         <div className="space-y-6">
@@ -22,8 +22,8 @@ const EmissorPage = async () => {
                 </p>
             </div>
 
-            <Suspense fallback={<EmissorTableSkeleton />}>
-                <EmissorContent />
+            <Suspense fallback={<InvoiceQueueTableSkeleton />}>
+                <InvoiceQueueContent />
             </Suspense>
         </div>
     );

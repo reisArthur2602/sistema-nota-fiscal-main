@@ -2,68 +2,58 @@
 
 import { revalidatePath } from 'next/cache';
 
-import { AcaoLog, StatusSolicitacao } from '@/generated/prisma/enums';
+import { InvoiceStatus } from '@/app/generated/prisma/enums';
 import { sendMail } from '@/lib/nodemailer';
 import prisma from '@/lib/prisma';
 import { buildMensagem } from '@/utils/build-message';
 import { requireAuth } from '@/utils/require-auth';
 import { requirePermission } from '@/utils/require-permission';
 
-export const listarSolicitacoes = async () => {
-    await requirePermission(['EMISSOR', 'SUPER_ADMIN']);
+export const listInvoices = async () => {
+    await requirePermission(['ISSUER', 'SUPER_ADMIN']);
 
-    return prisma.solicitacao.findMany({
+    return prisma.invoice.findMany({
         include: {
-            criadoPor: { select: { nome: true, usuario: true } },
+            createdBy: { select: { name: true, username: true } },
         },
         orderBy: { status: 'asc' },
     });
 };
 
-export const contarPendentes = async (): Promise<number> => {
+export const countPending = async (): Promise<number> => {
     await requireAuth();
 
-    return prisma.solicitacao.count({
-        where: { status: StatusSolicitacao.PENDENTE },
+    return prisma.invoice.count({
+        where: { status: InvoiceStatus.PENDING },
     });
 };
 
-export const enviarNota = async (
-    solicitacaoId: string,
-    linkNota: string
+export const sendInvoice = async (
+    invoiceId: string,
+    invoiceLink: string
 ): Promise<{ success: boolean; message: string }> => {
-    const session = await requirePermission(['EMISSOR', 'SUPER_ADMIN']);
+    await requirePermission(['ISSUER', 'SUPER_ADMIN']);
 
-    const solicitacao = await prisma.solicitacao.findUnique({
-        where: { id: solicitacaoId },
+    const invoice = await prisma.invoice.findUnique({
+        where: { id: invoiceId },
     });
 
-    if (!solicitacao) return { success: false, message: 'Solicitação não encontrada.' };
+    if (!invoice) return { success: false, message: 'Solicitação não encontrada.' };
 
-    if (solicitacao.email) {
-        const mensagem = buildMensagem(solicitacao, linkNota);
+    if (invoice.email) {
+        const message = buildMensagem(invoice, invoiceLink);
 
         await sendMail({
-            to: solicitacao.email,
+            to: invoice.email,
             subject: 'Sua nota fiscal está disponível',
-            text: mensagem,
-            html: mensagem.replace(/\n/g, '<br>'),
+            text: message,
+            html: message.replace(/\n/g, '<br>'),
         });
     }
 
-    await prisma.solicitacao.update({
-        where: { id: solicitacaoId },
-        data: { status: StatusSolicitacao.ENVIADA_AO_PACIENTE },
-    });
-
-    await prisma.log.create({
-        data: {
-            usuarioNome: session.nome,
-            usuarioLogin: session.usuario,
-            acao: AcaoLog.NOTA_ENVIADA,
-            detalhes: `Nota fiscal enviada para solicitação ${solicitacao.idRegistro}${solicitacao.email ? ` (${solicitacao.email})` : ' (sem e-mail)'}`,
-            usuarioId: session.id,
-        },
+    await prisma.invoice.update({
+        where: { id: invoiceId },
+        data: { status: InvoiceStatus.SENT_TO_PATIENT },
     });
 
     revalidatePath('/emissor');

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist_Mono, Manrope } from 'next/font/google';
 
 import { Toaster } from '@/components/ui/sonner';
+import { env } from '@/env';
 import { ReactQuery } from '@/integrations/react-query';
 import { cn } from '@/lib/utils';
 
@@ -21,7 +22,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_URL ?? 'http://localhost:3000'),
+    metadataBase: new URL(env.NEXT_PUBLIC_URL),
     title: {
         template: '%s — NotaFácil',
         default: 'NotaFácil — Nota fiscal integrada do registro ao envio',

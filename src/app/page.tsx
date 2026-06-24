@@ -47,9 +47,9 @@ const features = [
     },
     {
         icon: ScrollText,
-        title: 'Auditoria completa',
+        title: 'Notificações em tempo real',
         description:
-            'Cada ação é registrada com data, hora e responsável. Tenha controle total sobre o que acontece no sistema.',
+            'Emissores são notificados automaticamente quando novas solicitações chegam à fila, sem necessidade de atualizar a página.',
     },
 ];
 
@@ -262,7 +262,7 @@ const LandingPage = () => {
                                 },
                                 {
                                     role: 'Super Admin',
-                                    desc: 'Gerencia a equipe e acessa o histórico de auditoria.',
+                                    desc: 'Gerencia a equipe e acompanha todas as solicitações.',
                                     className: 'bg-primary/10 text-primary',
                                 },
                             ].map(({ role, desc, className }) => (
